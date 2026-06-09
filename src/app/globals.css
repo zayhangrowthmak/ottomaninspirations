@@ -1,0 +1,257 @@
+@import "tailwindcss";
+/* Ottoman Inspirations */
+
+/* ============================================================
+   OTTOMAN INSPIRATIONS — design system
+   Espresso dark canvas · hand-hammered brass · Iznik turquoise.
+   A heritage reskin of a modern café layout — Turkish soul,
+   contemporary structure.
+   ============================================================ */
+
+:root {
+  /* Espresso canvas — roasted, near-black browns */
+  --espresso: #160e09; /* page base */
+  --espresso-2: #1d130c; /* alt sections */
+  --grounds: #2b1a10; /* raised panels */
+  --grounds-2: #362318;
+  --grounds-line: #4a3120; /* hairlines on dark */
+
+  /* Cream / parchment — the foam on the cup */
+  --cream: #f4e7d3;
+  --cream-soft: #e8d6bb;
+  --cream-faint: #b79e7e; /* muted body text on dark */
+
+  /* Hand-hammered brass — the actual grinder metal & the signature accent */
+  --brass: #c2873f;
+  --brass-bright: #e0ad5e;
+  --brass-deep: #97632a;
+  --copper: #b06a3a;
+
+  /* Iznik turquoise — Ottoman ceramic blue-green, used sparingly */
+  --iznik: #2a9d8f;
+  --iznik-deep: #1f7a6f;
+
+  --pomegranate: #9e3b32; /* deep red, rare highlight */
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3),
+    0 30px 60px -32px rgba(0, 0, 0, 0.75);
+  --shadow-brass: 0 18px 50px -20px rgba(194, 135, 63, 0.35);
+}
+
+@theme inline {
+  --color-espresso: var(--espresso);
+  --color-espresso-2: var(--espresso-2);
+  --color-grounds: var(--grounds);
+  --color-grounds-2: var(--grounds-2);
+  --color-grounds-line: var(--grounds-line);
+
+  --color-cream: var(--cream);
+  --color-cream-soft: var(--cream-soft);
+  --color-cream-faint: var(--cream-faint);
+
+  --color-brass: var(--brass);
+  --color-brass-bright: var(--brass-bright);
+  --color-brass-deep: var(--brass-deep);
+  --color-copper: var(--copper);
+
+  --color-iznik: var(--iznik);
+  --color-iznik-deep: var(--iznik-deep);
+  --color-pomegranate: var(--pomegranate);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--espresso);
+  color: var(--cream);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+}
+
+::selection {
+  background: var(--brass);
+  color: var(--espresso);
+}
+
+/* ---- Typographic helpers ------------------------------------ */
+
+/* Aref Ruqaa (Ottoman Ruqʿah calligraphy) is the heading face across the
+   whole type hierarchy — h1 → h2 → h3 → wordmark. Body stays in the sans. */
+.font-display,
+.font-ottoman {
+  font-family: var(--font-ottoman), var(--font-display), ui-serif, Georgia, serif;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Gold foil text — for select headline words */
+.text-brass-foil {
+  background: linear-gradient(
+    100deg,
+    var(--brass-deep) 0%,
+    var(--brass-bright) 35%,
+    #f6dca0 50%,
+    var(--brass-bright) 65%,
+    var(--brass-deep) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- Brass hairline rule with center star ------------------- */
+.brass-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--brass-deep) 20%,
+    var(--brass) 50%,
+    var(--brass-deep) 80%,
+    transparent
+  );
+}
+
+/* ---- Section texture (coffee beans) ------------------------- */
+/* Was an Ottoman star lattice; now the same scattered-bean field as the
+   hero, so no stars remain anywhere on the page. */
+.ottoman-lattice {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23c2873f' stroke-width='1.4' stroke-opacity='0.16'%3E%3Cg transform='translate(34,40) rotate(-25)'%3E%3Cellipse cx='0' cy='0' rx='7' ry='11'/%3E%3Cpath d='M0,-9 C3.5,-3.5 -3.5,3.5 0,9'/%3E%3C/g%3E%3Cg transform='translate(104,30) rotate(22)'%3E%3Cellipse cx='0' cy='0' rx='7' ry='11'/%3E%3Cpath d='M0,-9 C3.5,-3.5 -3.5,3.5 0,9'/%3E%3C/g%3E%3Cg transform='translate(72,94) rotate(-12)'%3E%3Cellipse cx='0' cy='0' rx='7' ry='11'/%3E%3Cpath d='M0,-9 C3.5,-3.5 -3.5,3.5 0,9'/%3E%3C/g%3E%3Cg transform='translate(120,108) rotate(35)'%3E%3Cellipse cx='0' cy='0' rx='7' ry='11'/%3E%3Cpath d='M0,-9 C3.5,-3.5 -3.5,3.5 0,9'/%3E%3C/g%3E%3Cg transform='translate(18,110) rotate(14)'%3E%3Cellipse cx='0' cy='0' rx='7' ry='11'/%3E%3Cpath d='M0,-9 C3.5,-3.5 -3.5,3.5 0,9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: 140px 140px;
+}
+
+/* Scattered coffee beans — the hero's ambient field (replaces stars). */
+.coffee-beans {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23c2873f' stroke-width='1.4' stroke-opacity='0.16'%3E%3Cg transform='translate(34,40) rotate(-25)'%3E%3Cellipse cx='0' cy='0' rx='7' ry='11'/%3E%3Cpath d='M0,-9 C3.5,-3.5 -3.5,3.5 0,9'/%3E%3C/g%3E%3Cg transform='translate(104,30) rotate(22)'%3E%3Cellipse cx='0' cy='0' rx='7' ry='11'/%3E%3Cpath d='M0,-9 C3.5,-3.5 -3.5,3.5 0,9'/%3E%3C/g%3E%3Cg transform='translate(72,94) rotate(-12)'%3E%3Cellipse cx='0' cy='0' rx='7' ry='11'/%3E%3Cpath d='M0,-9 C3.5,-3.5 -3.5,3.5 0,9'/%3E%3C/g%3E%3Cg transform='translate(120,108) rotate(35)'%3E%3Cellipse cx='0' cy='0' rx='7' ry='11'/%3E%3Cpath d='M0,-9 C3.5,-3.5 -3.5,3.5 0,9'/%3E%3C/g%3E%3Cg transform='translate(18,110) rotate(14)'%3E%3Cellipse cx='0' cy='0' rx='7' ry='11'/%3E%3Cpath d='M0,-9 C3.5,-3.5 -3.5,3.5 0,9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: 140px 140px;
+}
+
+/* Brushed-brass radial glow for hero / accents */
+.brass-glow {
+  background: radial-gradient(
+    circle at 50% 30%,
+    rgba(224, 173, 94, 0.18),
+    transparent 60%
+  );
+}
+
+/* ---- Pill buttons ------------------------------------------- */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease,
+    box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.btn-pill:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--cream);
+  color: var(--espresso);
+  box-shadow: var(--shadow-card);
+}
+.btn-primary:hover {
+  background: var(--brass-bright);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--grounds-line);
+}
+.btn-outline:hover {
+  border-color: var(--brass);
+  color: var(--brass-bright);
+}
+
+.btn-amazon {
+  background: transparent;
+  color: var(--cream-faint);
+  border: 1px solid var(--grounds-line);
+}
+.btn-amazon:hover {
+  border-color: var(--brass);
+  color: var(--cream);
+}
+
+/* ---- Scroll reveal ------------------------------------------ */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reveal {
+  opacity: 0;
+}
+.reveal.in-view {
+  animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Slow marquee for the atelier strip */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Steam drift for hero ornament */
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scaleX(1);
+  }
+  50% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-26px) scaleX(1.4);
+  }
+}
+.steam {
+  animation: steam 3.6s ease-in-out infinite;
+}
+
+/* hide scrollbars on horizontal rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
